@@ -1,0 +1,72 @@
+{
+  "data": {
+    "power_path": "D:\\机器学习作业\\household_power_consumption.txt",
+    "weather_path": "D:\\机器学习作业\\MENSQ_92_previous-1950-2024.csv",
+    "processed_dir": "D:\\机器学习作业\\data\\processed",
+    "processed_path": "D:\\机器学习作业\\data\\processed\\daily_power_weather.csv",
+    "train_ratio": 0.8,
+    "input_len": 90,
+    "target_col": "global_active_power",
+    "preferred_weather_station": "SURESNES",
+    "weather_cols": [
+      "RR",
+      "NBJRR1",
+      "NBJRR5",
+      "NBJRR10",
+      "NBJBROU"
+    ]
+  },
+  "train": {
+    "batch_size": 32,
+    "epochs": 80,
+    "learning_rate": 0.001,
+    "weight_decay": 1e-05,
+    "patience": 12,
+    "val_ratio": 0.15,
+    "num_workers": 0,
+    "grad_clip": 1.0,
+    "device": "auto"
+  },
+  "model": {
+    "lstm_hidden_size": 128,
+    "lstm_num_layers": 2,
+    "lstm_dropout": 0.2,
+    "transformer_d_model": 128,
+    "transformer_nhead": 4,
+    "transformer_num_layers": 3,
+    "transformer_dim_feedforward": 256,
+    "transformer_dropout": 0.15,
+    "improved_d_model": 128,
+    "improved_nhead": 4,
+    "improved_num_layers": 3,
+    "improved_dim_feedforward": 256,
+    "improved_dropout": 0.15,
+    "improved_conv_kernel": 5
+  },
+  "daily_summary": {
+    "rows": 1442,
+    "start_date": "2006-12-16",
+    "end_date": "2010-11-26",
+    "weather_station": "SURESNES"
+  },
+  "args": {
+    "model": "all",
+    "horizon": "all",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "epochs": 80,
+    "batch_size": 32,
+    "lr": 0.001,
+    "patience": 12,
+    "force_preprocess": false,
+    "smoke_test": false,
+    "max_train_windows": null,
+    "max_test_windows": null,
+    "no_comparison_plots": false
+  }
+}
